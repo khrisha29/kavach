@@ -1,0 +1,203 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=DM+Sans:wght@400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{
+    --bg:#0A0A0F;--surface:#13131A;--surface2:#1C1C26;--border:#2A2A38;
+    --accent:#FF6B35;--accent2:#FFB347;--text:#F0EEE8;--muted:#8887A0;
+    --green:#2ECC8A;--red:#FF5A5A;--blue:#5B9BFF;
+    --font-display:'Sora',sans-serif;--font-body:'DM Sans',sans-serif;
+  }
+  body{background:var(--bg);font-family:var(--font-body);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2rem 1rem;}
+  .shell{width:100%;max-width:420px;position:relative;}
+  .screen{display:none;flex-direction:column;gap:1.25rem;animation:fadeIn 0.3s ease;}
+  .screen.active{display:flex;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0;}
+  .logo{font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--text);letter-spacing:-0.3px;}
+  .logo span{color:var(--accent);}
+  .step-badge{font-size:12px;color:var(--muted);font-family:var(--font-display);}
+  .card{background:var(--surface);border:0.5px solid var(--border);border-radius:16px;padding:1.5rem;}
+  .card-sm{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:1rem 1.25rem;}
+  .headline{font-family:var(--font-display);font-size:22px;font-weight:600;line-height:1.3;color:var(--text);}
+  .sub{font-size:14px;color:var(--muted);line-height:1.6;margin-top:0.4rem;}
+  .label{font-size:12px;color:var(--muted);font-family:var(--font-display);margin-bottom:6px;letter-spacing:0.3px;}
+  .input-row{display:flex;flex-direction:column;gap:0.75rem;}
+  input[type=text],select{width:100%;background:var(--surface2);border:0.5px solid var(--border);border-radius:10px;padding:0.75rem 1rem;color:var(--text);font-family:var(--font-body);font-size:15px;outline:none;}
+  input[type=text]:focus,select:focus{border-color:var(--accent);}
+  select option{background:var(--surface2);}
+  .btn{width:100%;padding:0.9rem;background:var(--accent);border:none;border-radius:12px;color:#fff;font-family:var(--font-display);font-size:15px;font-weight:600;cursor:pointer;transition:opacity 0.2s,transform 0.1s;}
+  .btn:hover{opacity:0.9;}
+  .btn:active{transform:scale(0.98);}
+  .btn-ghost{background:var(--surface2);color:var(--text);}
+  .divider{height:0.5px;background:var(--border);}
+  .row{display:flex;align-items:center;justify-content:space-between;}
+  .tag{font-size:12px;padding:4px 10px;border-radius:20px;font-family:var(--font-display);font-weight:500;}
+  .tag-green{background:rgba(46,204,138,0.12);color:var(--green);}
+  .tag-amber{background:rgba(255,179,71,0.12);color:var(--accent2);}
+  .tag-red{background:rgba(255,90,90,0.12);color:var(--red);}
+  .tag-blue{background:rgba(91,155,255,0.12);color:var(--blue);}
+  .big-num{font-family:var(--font-display);font-size:36px;font-weight:600;color:var(--text);}
+  .big-num span{font-size:18px;color:var(--muted);font-weight:400;}
+  .tier-card{background:var(--surface2);border:0.5px solid var(--border);border-radius:12px;padding:1rem;cursor:pointer;transition:border-color 0.2s;}
+  .tier-card:hover,.tier-card.selected{border-color:var(--accent);}
+  .tier-card.selected .tier-dot{background:var(--accent);}
+  .tier-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:background 0.2s;}
+  .alert-bar{background:rgba(255,90,90,0.1);border:0.5px solid rgba(255,90,90,0.3);border-radius:12px;padding:1rem 1.25rem;display:flex;align-items:flex-start;gap:0.75rem;}
+  .alert-icon{width:28px;height:28px;background:rgba(255,90,90,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;}
+  .nav-tabs{display:flex;gap:0.5rem;}
+  .nav-tab{flex:1;padding:0.6rem;background:var(--surface2);border:0.5px solid var(--border);border-radius:10px;text-align:center;font-size:13px;color:var(--muted);cursor:pointer;font-family:var(--font-display);transition:all 0.2s;}
+  .nav-tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  .payout-anim{text-align:center;padding:1rem 0;}
+  .pulse{width:72px;height:72px;border-radius:50%;background:rgba(46,204,138,0.15);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;animation:pulse 1.5s infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(46,204,138,0.3);}50%{box-shadow:0 0 0 14px rgba(46,204,138,0);}}
+  .progress-track{background:var(--surface2);border-radius:99px;height:6px;overflow:hidden;}
+  .progress-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0%;transition:width 0.8s ease;}
+</style>
+
+<div class="shell">
+
+  <div class="screen active" id="s0">
+    <div class="topbar"><div class="logo">Kavach<span>.</span></div></div>
+    <div class="card" style="text-align:center;padding:2.5rem 1.5rem;">
+      <div style="font-size:48px;margin-bottom:1rem;">🎵</div>
+      <div class="headline" style="font-size:26px;">Your gig,<br>protected.</div>
+      <div class="sub" style="margin-top:0.75rem;">Automatic income insurance for musicians, performers & DJs — triggered by real-world disruptions.</div>
+    </div>
+    <button class="btn" onclick="go('s1')">Get started</button>
+    <div style="text-align:center;font-size:13px;color:var(--muted);">Weekly plans from ₹29 · No paperwork</div>
+  </div>
+
+  <div class="screen" id="s1">
+    <div class="topbar"><div class="logo">Kavach<span>.</span></div><div class="step-badge">1 of 3</div></div>
+    <div>
+      <div class="headline">Tell us about you</div>
+      <div class="sub">Takes 60 seconds. We use this to build your risk profile.</div>
+    </div>
+    <div class="input-row">
+      <div>
+        <div class="label">YOUR NAME</div>
+        <input type="text" placeholder="Arjun Sharma" />
+      </div>
+      <div>
+        <div class="label">CITY</div>
+        <select><option>Mumbai</option><option>Delhi</option><option>Bangalore</option><option>Chennai</option><option>Hyderabad</option></select>
+      </div>
+      <div>
+        <div class="label">WHAT DO YOU DO</div>
+        <select><option>DJ</option><option>Live Musician / Band</option><option>Solo Performer</option><option>Event Artist</option></select>
+      </div>
+      <div>
+        <div class="label">AVG EARNINGS PER GIG (₹)</div>
+        <input type="text" placeholder="15,000" />
+      </div>
+    </div>
+    <button class="btn" onclick="go('s2')">Continue →</button>
+  </div>
+
+  <div class="screen" id="s2">
+    <div class="topbar"><div class="logo">Kavach<span>.</span></div><div class="step-badge">2 of 3</div></div>
+    <div>
+      <div class="headline">Pick your plan</div>
+      <div class="sub">Weekly pricing. Cancel anytime.</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.75rem;" id="tiers">
+      <div class="tier-card selected" onclick="selectTier(this,'basic')">
+        <div class="row"><div style="display:flex;align-items:center;gap:10px;"><div class="tier-dot"></div><div style="font-family:var(--font-display);font-weight:500;">Basic</div></div><div style="font-family:var(--font-display);font-weight:600;">₹29<span style="font-size:12px;color:var(--muted);font-weight:400;">/wk</span></div></div>
+        <div style="font-size:13px;color:var(--muted);margin-top:6px;margin-left:18px;">Covers up to ₹500 per disruption</div>
+      </div>
+      <div class="tier-card" onclick="selectTier(this,'standard')">
+        <div class="row"><div style="display:flex;align-items:center;gap:10px;"><div class="tier-dot"></div><div style="font-family:var(--font-display);font-weight:500;">Standard</div><div class="tag tag-amber">Popular</div></div><div style="font-family:var(--font-display);font-weight:600;">₹59<span style="font-size:12px;color:var(--muted);font-weight:400;">/wk</span></div></div>
+        <div style="font-size:13px;color:var(--muted);margin-top:6px;margin-left:18px;">Covers up to ₹1,200 per disruption</div>
+      </div>
+      <div class="tier-card" onclick="selectTier(this,'pro')">
+        <div class="row"><div style="display:flex;align-items:center;gap:10px;"><div class="tier-dot"></div><div style="font-family:var(--font-display);font-weight:500;">Pro</div></div><div style="font-family:var(--font-display);font-weight:600;">₹99<span style="font-size:12px;color:var(--muted);font-weight:400;">/wk</span></div></div>
+        <div style="font-size:13px;color:var(--muted);margin-top:6px;margin-left:18px;">Covers up to ₹2,000 per disruption</div>
+      </div>
+    </div>
+    <div class="card-sm">
+      <div class="row"><div style="font-size:13px;color:var(--muted);">Covers</div><div style="font-size:13px;">Weather · Venue shutdowns · Curfews</div></div>
+      <div class="divider" style="margin:10px 0;"></div>
+      <div class="row"><div style="font-size:13px;color:var(--muted);">AI risk score</div><div class="tag tag-green">Low risk</div></div>
+    </div>
+    <button class="btn" onclick="go('s3')">Activate policy →</button>
+  </div>
+
+  <div class="screen" id="s3">
+    <div class="topbar"><div class="logo">Kavach<span>.</span></div><div class="tag tag-green">Active</div></div>
+    <div class="nav-tabs">
+      <div class="nav-tab active" onclick="switchTab(this,'t-home')">Home</div>
+      <div class="nav-tab" onclick="switchTab(this,'t-alert')">Alert</div>
+      <div class="nav-tab" onclick="switchTab(this,'t-payout')">Payout</div>
+    </div>
+
+    <div id="t-home">
+      <div class="card" style="gap:0.5rem;display:flex;flex-direction:column;">
+        <div class="label">YOUR COVERAGE THIS WEEK</div>
+        <div class="big-num">₹1,200 <span>/ disruption</span></div>
+        <div class="divider" style="margin:0.5rem 0;"></div>
+        <div class="row"><div style="font-size:13px;color:var(--muted);">Plan</div><div style="font-size:13px;">Standard · ₹59/wk</div></div>
+        <div class="row"><div style="font-size:13px;color:var(--muted);">Renews</div><div style="font-size:13px;">Mar 26, 2026</div></div>
+        <div class="row"><div style="font-size:13px;color:var(--muted);">Status</div><div class="tag tag-green">Protected</div></div>
+      </div>
+      <div style="margin-top:1rem;">
+        <div class="label" style="margin-bottom:0.75rem;">LIVE MONITORING</div>
+        <div style="display:flex;flex-direction:column;gap:0.5rem;">
+          <div class="card-sm row"><div style="font-size:14px;">🌧 Rainfall — Mumbai</div><div class="tag tag-green">Normal</div></div>
+          <div class="card-sm row"><div style="font-size:14px;">💨 AQI — Mumbai</div><div class="tag tag-green">Safe</div></div>
+          <div class="card-sm row"><div style="font-size:14px;">🏟 Venue alerts</div><div class="tag tag-green">All clear</div></div>
+        </div>
+      </div>
+      <button class="btn btn-ghost" style="margin-top:1rem;" onclick="switchTabByName('t-alert')">Simulate disruption →</button>
+    </div>
+
+    <div id="t-alert" style="display:none;flex-direction:column;gap:1rem;">
+      <div class="alert-bar">
+        <div class="alert-icon">⚠️</div>
+        <div>
+          <div style="font-family:var(--font-display);font-weight:500;font-size:14px;color:var(--red);">Disruption detected</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:3px;">Heavy rainfall alert in Mumbai — 38mm/hr. Your gig zone is affected.</div>
+        </div>
+      </div>
+      <div class="card-sm" style="display:flex;flex-direction:column;gap:0.75rem;">
+        <div class="row"><div style="font-size:13px;color:var(--muted);">Trigger type</div><div class="tag tag-red">Weather</div></div>
+        <div class="row"><div style="font-size:13px;color:var(--muted);">Detected at</div><div style="font-size:13px;">6:42 PM, Mar 19</div></div>
+        <div class="row"><div style="font-size:13px;color:var(--muted);">Your gig</div><div style="font-size:13px;">Andheri — 8 PM tonight</div></div>
+        <div class="divider"></div>
+        <div class="row"><div style="font-size:13px;color:var(--muted);">Fraud check</div><div class="tag tag-green">Verified ✓</div></div>
+        <div class="row"><div style="font-size:13px;color:var(--muted);">Claim status</div><div class="tag tag-blue">Processing</div></div>
+      </div>
+      <div style="font-size:13px;color:var(--muted);text-align:center;">No action needed — payout is automatic.</div>
+      <button class="btn" onclick="switchTabByName('t-payout')">See payout →</button>
+    </div>
+
+    <div id="t-payout" style="display:none;flex-direction:column;gap:1rem;">
+      <div class="payout-anim">
+        <div class="pulse">✓</div>
+        <div style="font-family:var(--font-display);font-size:20px;font-weight:600;">Payout sent!</div>
+        <div style="font-size:13px;color:var(--muted);margin-top:4px;">Processed in 4 minutes</div>
+      </div>
+      <div class="card-sm" style="display:flex;flex-direction:column;gap:0.75rem;">
+        <div class="row"><div style="font-size:13px;color:var(--muted);">Amount</div><div style="font-family:var(--font-display);font-weight:600;color:var(--green);">₹1,200</div></div>
+        <div class="row"><div style="font-size:13px;color:var(--muted);">To</div><div style="font-size:13px;">UPI · arjun@okaxis</div></div>
+        <div class="row"><div style="font-size:13px;color:var(--muted);">Reason</div><div style="font-size:13px;">Heavy rain — Mar 19</div></div>
+        <div class="row"><div style="font-size:13px;color:var(--muted);">Ref</div><div style="font-size:13px;color:var(--muted);">KVH-2603-0042</div></div>
+      </div>
+      <div class="card-sm">
+        <div class="label" style="margin-bottom:8px;">TOTAL PAYOUTS THIS MONTH</div>
+        <div style="font-family:var(--font-display);font-size:24px;font-weight:600;">₹1,200</div>
+        <div class="progress-track" style="margin-top:10px;"><div class="progress-fill" id="prog"></div></div>
+        <div style="font-size:12px;color:var(--muted);margin-top:6px;">1 of 3 max claims used this month</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='s3'){setTimeout(()=>{document.getElementById('prog').style.width='33%';},400);}}
+function selectTier(el,t){document.querySelectorAll('.tier-card').forEach(c=>c.classList.remove('selected'));el.classList.add('selected');}
+function switchTab(el,tabId){document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');document.querySelectorAll('#s3 > div[id^="t-"]').forEach(t=>t.style.display='none');const tab=document.getElementById(tabId);tab.style.display='flex';tab.style.flexDirection='column';tab.style.gap='1rem';}
+function switchTabByName(tabId){const tabs={'t-home':0,'t-alert':1,'t-payout':2};const idx=tabs[tabId];const navTabs=document.querySelectorAll('.nav-tab');switchTab(navTabs[idx],tabId);}
+</script>
